@@ -115,6 +115,8 @@ final class MediaRecorderTests: XCTestCase {
         for scheme in [ColorScheme.light, .dark] {
             let suffix = scheme == .dark ? "dark" : "light"
             try write(AppIcon(scheme: scheme), to: dir.appendingPathComponent("icon-\(suffix).png"), scale: 1)
+            try write(AppIconArtwork(scheme: scheme).frame(width: 1024, height: 1024),
+                      to: dir.appendingPathComponent("icon-artwork-\(suffix).png"), scale: 1)
             try write(cards([.speechShaped, .white, .brown], content: content, scheme: scheme),
                       to: dir.appendingPathComponent("cards-\(suffix).png"), scale: 2)
         }
@@ -148,27 +150,39 @@ final class MediaRecorderTests: XCTestCase {
 }
 
 /// The app icon on Apple's 1024-point grid: a tile of the panel's colour holding the well and the default sound's
-/// marble, as they are drawn in the panel.
+/// marble, as they are drawn in the panel. This is the README's picture and the icon of macOS 15.
 private struct AppIcon: View {
     let scheme: ColorScheme
 
-    /// The tile's side at the panel's own scale; the icon grid's 824 points are this, enlarged.
+    var body: some View {
+        AppIconArtwork(scheme: scheme)
+            .frame(width: 824, height: 824)
+            .background(Theme.palette(scheme).panel)
+            .clipShape(RoundedRectangle(cornerRadius: 185.4, style: .continuous))
+            .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 10)
+            .frame(width: 1024, height: 1024)
+    }
+}
+
+/// The well and the marble alone, filling whatever frame they are given. macOS 26 and later draw the tile
+/// themselves, in the light or the dark appearance, and take only this from `Resources/AppIcon.icon`.
+private struct AppIconArtwork: View {
+    let scheme: ColorScheme
+
+    /// The tile's side at the panel's own scale.
     private static let tile: CGFloat = 220
 
     var body: some View {
-        let palette = Theme.palette(scheme)
-        ZStack {
-            palette.panel
-            WellView()
-            MarbleView(sound: Player.defaultSound, diameter: Theme.wellMarbleDiameter)
+        GeometryReader { geometry in
+            ZStack {
+                WellView()
+                MarbleView(sound: Player.defaultSound, diameter: Theme.wellMarbleDiameter)
+            }
+            .frame(width: Self.tile, height: Self.tile)
+            .environment(\.colorScheme, scheme)
+            .scaleEffect(geometry.size.width / Self.tile)
+            .frame(width: geometry.size.width, height: geometry.size.height)
         }
-        .frame(width: Self.tile, height: Self.tile)
-        .clipShape(RoundedRectangle(cornerRadius: Self.tile * 185.4 / 824, style: .continuous))
-        .environment(\.colorScheme, scheme)
-        .scaleEffect(824 / Self.tile)
-        .frame(width: 824, height: 824)
-        .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 10)
-        .frame(width: 1024, height: 1024)
     }
 }
 

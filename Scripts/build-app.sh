@@ -22,7 +22,19 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/$APP_NAME" "$APP/Contents/MacOS/$APP_NAME"
 
 cp Content/evidence.json "$APP/Contents/Resources/evidence.json"
+# The icon twice: AppIcon.icns for macOS 15, and AppIcon.icon compiled into Assets.car for macOS 26 and later,
+# which draw its light or dark version to match the system. Compiling needs Xcode 26; without it the app keeps
+# the first one everywhere.
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+if ACTOOL="$(xcrun --find actool 2>/dev/null)"; then
+    mkdir -p "$STAGE/icon"
+    "$ACTOOL" Resources/AppIcon.icon --compile "$STAGE/icon" --app-icon AppIcon \
+        --output-partial-info-plist "$STAGE/icon.plist" --platform macosx --minimum-deployment-target 15.0 \
+        --target-device mac --output-format human-readable-text >"$STAGE/icon.log" || { cat "$STAGE/icon.log" >&2; exit 1; }
+    cp "$STAGE/icon/Assets.car" "$APP/Contents/Resources/Assets.car"
+else
+    echo "actool not found: building without the light and dark icon" >&2
+fi
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -34,6 +46,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleExecutable</key>
     <string>$APP_NAME</string>
     <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIconName</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>$BUNDLE_ID</string>

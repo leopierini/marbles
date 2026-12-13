@@ -12,7 +12,7 @@ done
 
 RAW="build/media"
 OUT="docs/media"
-mkdir -p "$OUT" Resources
+mkdir -p "$OUT" Resources/AppIcon.icon/Assets
 if [[ "${1:-}" != "--encode-only" ]]; then
     rm -rf "$RAW"
     mkdir -p "$RAW"
@@ -53,5 +53,9 @@ for size in 16 32 128 256 512; do
     sips -z "$((size * 2))" "$((size * 2))" "$RAW/icon-light.png" --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
 done
 iconutil -c icns "$ICONSET" -o Resources/AppIcon.icns
+# The artwork alone, for the icon macOS 26 and later draw in light and dark (Resources/AppIcon.icon).
+for theme in light dark; do
+    cp "$RAW/icon-artwork-$theme.png" "Resources/AppIcon.icon/Assets/artwork-$theme.png"
+done
 
 du -sh "$OUT"/* Resources/AppIcon.icns

@@ -9,7 +9,7 @@
 | `Content/` | `evidence.json`, every word and number about the sounds, and the code that loads it from the app bundle or the package. |
 | `Tests/` | `NoiseKitTests` for the sound and the rules, `MarblesAppTests` for the audio callback, the settings and the panel's gestures. |
 | `Scripts/` | Building the app, the checks, the release zip and the README's media. `config.sh` holds the name, bundle identifier and version. |
-| `Resources/` | The app icon, written by `Scripts/make-media.sh`. |
+| `Resources/` | The app icon, written by `Scripts/make-media.sh`: `AppIcon.icns` for macOS 15, and `AppIcon.icon` with a light and a dark version for macOS 26 and later. |
 
 ## Build and test
 
@@ -90,7 +90,7 @@ This runs `MediaRecorderTests`, which hosts the app's real panel in a window pla
 with local mouse events and films what the window shows. The player runs on a stand-in that makes no sound and notes
 each command, and the clip's sound is rendered afterwards by the same `Mixer` the app plays through. The script then
 encodes the GIFs and `demo.mp4` into `docs/media`, and writes the app icon, which is drawn by the same views, to
-`Resources/AppIcon.icns`. Run it again after changing how the panel looks or moves.
+`Resources`. Run it again after changing how the panel looks or moves.
 
 ## Releasing
 
