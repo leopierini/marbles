@@ -1,0 +1,24 @@
+name: Evidence correction
+description: A card misstates a study, or a newer study changes the picture.
+labels: [evidence]
+body:
+  - type: input
+    id: sound
+    attributes:
+      label: Which sound?
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should the card say?
+      description: The number or sentence that is wrong, and what the study reports.
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Link to the paper
+      description: A DOI link if there is one.
+    validations:
+      required: true

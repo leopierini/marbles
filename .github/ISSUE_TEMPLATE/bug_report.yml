@@ -1,0 +1,35 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: output
+    attributes:
+      label: Audio output
+      description: What you were listening through (e.g. "MacBook speakers", "AirPods Pro", "USB headset").
+  - type: input
+    id: marbles
+    attributes:
+      label: Marbles version
+      description: The number in the name of the zip you downloaded, or in Finder › Get Info on Marbles.app.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: For example "macOS 26.1 on a MacBook Air M2".
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, or what the panel says.

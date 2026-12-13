@@ -1,0 +1,116 @@
+{
+  "sounds": [
+    {
+      "id": "speechShaped",
+      "name": "Speech-shaped noise",
+      "shortName": "speech-shaped",
+      "subtitle": "Covers nearby voices",
+      "level": "moderate",
+      "card": {
+        "figures": [
+          { "value": "14", "caption": "lab studies, 34 tests", "source": 20 }
+        ],
+        "finding": "Work drops when nearby speech is easy to follow.",
+        "findingDetail": "Steady noise blurs it.",
+        "notKnown": "Whether it helps over a full day.",
+        "tip": "Raise it until voices blur, then stop",
+        "sources": [20]
+      }
+    },
+    {
+      "id": "white",
+      "name": "White noise",
+      "shortName": "white",
+      "subtitle": "Helps a little if you drift easily, costs a little if you don't",
+      "level": "moderate",
+      "card": {
+        "figures": [
+          { "value": "+0.25", "caption": "with attention problems", "unit": "effect size", "source": 2 },
+          { "value": "−0.21", "caption": "without", "unit": "effect size", "source": 2 }
+        ],
+        "finding": "White noise helps some people and costs others.",
+        "notKnown": "The lowest level that works. The studies ran for minutes.",
+        "sources": [2]
+      }
+    },
+    {
+      "id": "pink",
+      "name": "Pink noise",
+      "shortName": "pink",
+      "subtitle": "Softer than white. Little direct research",
+      "level": "weak",
+      "card": {
+        "figures": [
+          { "value": "1", "caption": "of 13 studies used pink noise", "source": 2 }
+        ],
+        "finding": "Most of what is said about pink noise is borrowed from white.",
+        "notKnown": "Whether it does anything white doesn't.",
+        "sources": [2]
+      }
+    },
+    {
+      "id": "binaural",
+      "name": "Binaural beats",
+      "shortName": "binaural",
+      "subtitle": "Studies disagree. Headphones only",
+      "subtitleHeadphones": "Studies disagree. Headphones on",
+      "subtitleUnknownOutput": "Studies disagree. Works only with headphones",
+      "level": "weak",
+      "card": {
+        "figures": [
+          { "value": "+0.40", "caption": "average gain on memory and attention, small studies", "unit": "effect size", "source": 62 },
+          { "value": "1,000", "caption": "people in the largest study, where beat listeners scored worse", "source": 6 }
+        ],
+        "finding": "The studies disagree.",
+        "notKnown": "Whether there is any effect on sustained attention.",
+        "sources": [62, 6]
+      }
+    },
+    {
+      "id": "brown",
+      "name": "Brown noise",
+      "shortName": "brown",
+      "subtitle": "Covers traffic and ventilation rumble",
+      "level": "none",
+      "card": {
+        "figures": [
+          { "value": "0", "caption": "brown-noise studies in the 2024 review", "source": 2 }
+        ],
+        "finding": "No study has shown that brown noise helps focus.",
+        "findingDetail": "The few small tests since found no reliable benefit.",
+        "notKnown": "Whether it does anything for focus. It does cover low rumble.",
+        "sources": [2]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "ref": 2,
+      "authors": "Nigg and colleagues",
+      "journal": "J. Am. Acad. Child Adolesc. Psychiatry",
+      "year": 2024,
+      "url": "https://doi.org/10.1016/j.jaac.2023.12.014"
+    },
+    {
+      "ref": 6,
+      "authors": "Klichowski and colleagues",
+      "journal": "Scientific Reports",
+      "year": 2023,
+      "url": "https://doi.org/10.1038/s41598-023-38313-4"
+    },
+    {
+      "ref": 20,
+      "authors": "Haapakangas and colleagues",
+      "journal": "Indoor Air",
+      "year": 2020,
+      "url": "https://doi.org/10.1111/ina.12726"
+    },
+    {
+      "ref": 62,
+      "authors": "Basu and Banerjee",
+      "journal": "Psychological Research",
+      "year": 2023,
+      "url": "https://doi.org/10.1007/s00426-022-01706-7"
+    }
+  ]
+}

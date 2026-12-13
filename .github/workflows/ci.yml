@@ -1,0 +1,30 @@
+name: CI
+
+# Run on demand: the package is built and tested with Xcode 27, which the hosted runners may not have yet.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Check toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Build with strict concurrency checks
+        run: swift build -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
+      - name: Test
+        run: swift test -c release
+      - name: Render an hour of each sound
+        run: Scripts/check-audio.sh
