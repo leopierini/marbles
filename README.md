@@ -157,7 +157,7 @@ Settings, then pick a marble again.
 
 ## Build from source
 
-You need Xcode 27 or later. There are no dependencies.
+You need Xcode 26 or later. There are no dependencies.
 
 ```sh
 git clone https://github.com/leopierini/marbles.git && cd marbles

@@ -13,7 +13,7 @@
 
 ## Build and test
 
-You need Xcode 27 or later. There are no dependencies.
+You need Xcode 26 or later. There are no dependencies.
 
 ```sh
 swift build

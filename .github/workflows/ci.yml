@@ -1,7 +1,10 @@
 name: CI
 
-# Run on demand: the package is built and tested with Xcode 27, which the hosted runners may not have yet.
 on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/media/**"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
